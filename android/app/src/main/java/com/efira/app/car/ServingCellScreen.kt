@@ -99,19 +99,17 @@ class ServingCellScreen(carContext: CarContext) : Screen(carContext) {
                             "${listOfNotNull(v.mode, v.aggregation).joinToString(" ")}  " +
                                 (listOfNotNull(v.band) + v.carriers.map { c -> c.band ?: c.rat.label }).joinToString(" +") +
                                 "  RSRP ${num(v.level)} · SINR ${num(v.sinr)} · RSRQ ${num(v.rsrq)} · PCI ${v.pci ?: "—"} · ARFCN ${v.arfcn ?: "—"}" +
-                                (if (v.carriers.isEmpty()) "" else " · " + v.carriers.joinToString(" ") { c -> "${c.band ?: c.rat.label} ${num(c.level)}" })
+                                ""
+                        )
+                        .addText(
+                            if (v.carriers.isEmpty()) "—"
+                            else v.carriers.joinToString("  ") { c ->
+                                "${c.band ?: c.rat.label}${c.mhz?.let { " ${it}MHz" } ?: ""} RSRP ${num(c.level)} SINR ${num(c.sinr)} PCI ${c.pci ?: "—"}"
+                            }
                         )
                         .build()
                 )
             }
-        }
-        val main = current.firstOrNull { it.carriers.isNotEmpty() }
-        if (main != null) {
-            pane.addAction(
-                Action.Builder().setTitle("Carriers")
-                    .setOnClickListener { screenManager.push(CarriersScreen(carContext) { main }) }
-                    .build()
-            )
         }
         return PaneTemplate.Builder(pane.build())
             .setTitle("Efira AA").setHeaderAction(Action.APP_ICON).build()
@@ -150,38 +148,4 @@ class ServingCellScreen(carContext: CarContext) : Screen(carContext) {
     private fun num(value: Double?): String =
         value?.takeIf { it.isFinite() }?.let { String.format(Locale.US, "%.0f", it) } ?: "—"
 }
-
-/** Secondary carriers (CA / NSA legs), one row each. */
-internal class CarriersScreen(carContext: CarContext, private val current: () -> ServingView?) : Screen(carContext) {
-    override fun onGetTemplate(): Template {
-        val v = current()
-        val list = androidx.car.app.model.ItemList.Builder()
-        val carriers = v?.carriers.orEmpty()
-        if (carriers.isEmpty()) {
-            list.addItem(Row.Builder().setTitle("No secondary carriers").build())
-        } else {
-            carriers.forEachIndexed { index, c ->
-                list.addItem(
-                    Row.Builder()
-                        .setTitle("S${index + 1}  ${c.band ?: c.rat.label}")
-                        .addText(
-                            listOfNotNull(
-                                c.mhz?.let { "$it MHz" },
-                                c.pci?.let { "PCI $it" },
-                                c.level?.let { String.format(Locale.US, "RSRP %.0f dBm", it) },
-                                c.sinr?.let { String.format(Locale.US, "SINR %.0f dB", it) },
-                            ).joinToString(" · ")
-                        )
-                        .build()
-                )
-            }
-        }
-        return androidx.car.app.model.ListTemplate.Builder()
-            .setTitle("Carriers")
-            .setHeaderAction(Action.BACK)
-            .setSingleList(list.build())
-            .build()
-    }
-}
-
 
