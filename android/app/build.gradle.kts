@@ -216,6 +216,8 @@ dependencies {
     implementation("androidx.compose.material3:material3")
 
     implementation("androidx.core:core-ktx:1.19.1")
+    // Android Auto (car display), added for Uwai: template UI for the serving cell.
+    implementation("androidx.car.app:app:1.8.0")
     implementation("androidx.core:core-splashscreen:1.2.0")
     implementation("androidx.activity:activity-compose:1.13.0")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.11.0")
