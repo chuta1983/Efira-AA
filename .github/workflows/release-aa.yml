@@ -1,0 +1,36 @@
+name: Efira AA release
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Install Android SDK packages
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37" "build-tools;37.0.0" "ndk;28.2.13676358" || \
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" "ndk;28.2.13676358"
+      - name: Build debug APK
+        working-directory: android
+        run: ./gradlew :app:assembleDebug --no-daemon
+      - name: Name APK by version label
+        run: |
+          label=$(grep -oP 'val versionLabel = "\K[^"]+' android/app/build.gradle.kts)
+          echo "LABEL=$label" >> "$GITHUB_ENV"
+          cp android/app/build/outputs/apk/debug/app-debug.apk "efira-aa-$label.apk"
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v$LABEL"
+          gh release create "$tag" "efira-aa-$LABEL.apk" --title "Efira AA $LABEL" --notes "Android Auto build. Install with AAEnabler: https://github.com/malebuffy/AAEnabler" || \
+          gh release upload "$tag" "efira-aa-$LABEL.apk" --clobber
