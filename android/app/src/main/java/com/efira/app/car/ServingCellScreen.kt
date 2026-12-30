@@ -97,7 +97,7 @@ class ServingCellScreen(carContext: CarContext) : Screen(carContext) {
                         .setTitle("$label ${v.network ?: ""}".trim())
                         .addText(
                             "${listOfNotNull(v.mode, v.aggregation).joinToString(" ")}  " +
-                                (listOfNotNull(v.band) + v.carriers.map { c -> c.band ?: c.rat.label }).joinToString("+") +
+                                (listOfNotNull(v.band) + v.carriers.map { c -> c.band ?: c.rat.label }).joinToString(" +") +
                                 "  RSRP ${num(v.level)} · SINR ${num(v.sinr)} · RSRQ ${num(v.rsrq)} · PCI ${v.pci ?: "—"} · ARFCN ${v.arfcn ?: "—"}" +
                                 (if (v.carriers.isEmpty()) "" else " · " + v.carriers.joinToString(" ") { c -> "${c.band ?: c.rat.label} ${num(c.level)}" })
                         )
@@ -113,12 +113,8 @@ class ServingCellScreen(carContext: CarContext) : Screen(carContext) {
                     .build()
             )
         }
-        val content = PaneTemplate.Builder(pane.build())
+        return PaneTemplate.Builder(pane.build())
             .setTitle("Efira AA").setHeaderAction(Action.APP_ICON).build()
-        return androidx.car.app.navigation.model.MapWithContentTemplate.Builder()
-            .setContentTemplate(content)
-            .setMapController(androidx.car.app.navigation.model.MapController.Builder().build())
-            .build()
     }
 
     /** RSRP history per SIM slot: SIM1 cyan, SIM2 orange. Range -140..-60 dBm. */
