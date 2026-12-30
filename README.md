@@ -32,12 +32,12 @@ Android Autoは、Car App Library製アプリを「Playストアからインス�
 ランチャー一覧に出てきません。
 
 1. [Releases](../../releases) からAPKをダウンロードする
-2. **AA Enabler**（インストーラをPlayストア経由に見せかけるツール）でAPKをインストールする
+2. [**AAEnabler**](https://github.com/malebuffy/AAEnabler)（インストーラをPlayストア経由に見せかけるツール）でAPKをインストールする
 3. Android Autoの「ランチャーのカスタマイズ」に **Efira AA** が出るのでチェックを入れる
 4. 車に接続してEfira AAを開く。モデム読み取りは自動で始まります
 
 注意:
-- デバッグビルドのため本家Efiraとは別アプリ（`.debug`）として共存します。権限やShizukuの許可は改めて必要です
+- デバッグビルドのため本家Efiraとは別アプリ（`.debug`）として共存します。権限や[Shizuku](https://shizuku.rikka.app)の許可は改めて必要です
 - USBデバッグ／開発者オプションを有効にしていると、SMBC系など一部の銀行アプリが起動しません
 
 ### 開発メモ
