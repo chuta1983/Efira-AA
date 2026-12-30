@@ -56,6 +56,8 @@ internal class ServingView(
     val carriers: List<CarrierView>,
     /** That site's place is approximate. */
     val siteAbout: Boolean = false,
+    /** Primary cell bandwidth, MHz. */
+    val mhz: Int? = null,
 ) {
     /** Everything the widget draws, without the time: an equal value needs no redraw. */
     fun drawn(): String = toJson().apply { remove("at") }.toString()
@@ -129,6 +131,7 @@ internal class ServingView(
                 site = primary?.file?.title?.ifBlank { null },
                 siteM = primary?.file?.distanceM,
                 siteAbout = primary?.file?.site?.approximate == true,
+                mhz = cell?.bandwidthKhz?.let { it / 1000 },
                 carriers = sim?.secondary.orEmpty().map { resolved ->
                     val carrier = resolved.cell
                     CarrierView(carrier.rat, carrier.bandName, carrier.bandwidthKhz?.let { it / 1000 }, carrier.pci, levelOf(carrier), sinrOf(carrier))

@@ -97,7 +97,7 @@ class ServingCellScreen(carContext: CarContext) : Screen(carContext) {
                         .setTitle("$label ${v.network ?: ""}".trim())
                         .addText(
                             "${listOfNotNull(v.mode, v.aggregation).joinToString(" ")}  " +
-                                (listOfNotNull(v.band) + v.carriers.map { c -> c.band ?: c.rat.label }).joinToString(" +") +
+                                (listOfNotNull(v.band?.let { b -> b + (v.mhz?.let { "(${it}MHz)" } ?: "") }) + v.carriers.map { c -> (c.band ?: c.rat.label) + (c.mhz?.let { "(${it}MHz)" } ?: "") }).joinToString(" +") +
                                 "  RSRP ${num(v.level)} · SINR ${num(v.sinr)} · RSRQ ${num(v.rsrq)} · PCI ${v.pci ?: "—"} · ARFCN ${v.arfcn ?: "—"}" +
                                 ""
                         )
