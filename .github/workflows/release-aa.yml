@@ -2,6 +2,7 @@ name: Efira AA release
 on:
   workflow_dispatch:
   push:
+    branches: ["main"]
     tags: ["v*"]
 permissions:
   contents: write
