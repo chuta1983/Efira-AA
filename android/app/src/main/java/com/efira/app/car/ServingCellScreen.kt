@@ -103,12 +103,6 @@ class ServingCellScreen(carContext: CarContext) : Screen(carContext) {
                         )
                         .build()
                 )
-                pane.addRow(
-                    Row.Builder()
-                        .setTitle("$label cell")
-                        .addText("TAC ${v.tac ?: "—"} · ${v.identity ?: "—"} · " + (v.site?.let { name -> listOfNotNull(name, v.siteM?.let { "${it.toInt()} m" }).joinToString(" · ") } ?: "Carriers: ${v.carriers.size + 1}"))
-                        .build()
-                )
             }
         }
         val main = current.firstOrNull { it.carriers.isNotEmpty() }
@@ -119,18 +113,22 @@ class ServingCellScreen(carContext: CarContext) : Screen(carContext) {
                     .build()
             )
         }
-        return PaneTemplate.Builder(pane.build())
+        val content = PaneTemplate.Builder(pane.build())
             .setTitle("Efira AA").setHeaderAction(Action.APP_ICON).build()
+        return androidx.car.app.navigation.model.MapWithContentTemplate.Builder()
+            .setContentTemplate(content)
+            .setMapController(androidx.car.app.navigation.model.MapController.Builder().build())
+            .build()
     }
 
     /** RSRP history per SIM slot: SIM1 cyan, SIM2 orange. Range -140..-60 dBm. */
     private fun graph(): Bitmap {
-        val w = 900; val h = 320
+        val w = 1200; val h = 560
         val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bmp)
         canvas.drawColor(Color.rgb(24, 24, 28))
         val grid = Paint().apply { color = Color.argb(70, 255, 255, 255); strokeWidth = 1f }
-        val label = Paint().apply { color = Color.argb(200, 255, 255, 255); textSize = 26f; isAntiAlias = true }
+        val label = Paint().apply { color = Color.argb(200, 255, 255, 255); textSize = 34f; isAntiAlias = true }
         fun y(level: Double): Float = ((level + 60.0) / -80.0 * (h - 40) + 20).toFloat()
         listOf(-70.0, -90.0, -110.0, -130.0).forEach { level ->
             canvas.drawLine(60f, y(level), w - 10f, y(level), grid)
@@ -189,3 +187,5 @@ internal class CarriersScreen(carContext: CarContext, private val current: () ->
             .build()
     }
 }
+
+
