@@ -37,7 +37,7 @@ Android Autoは、Car App Library製アプリを「Playストアからインス�
 4. 車に接続してEfira AAを開く。モデム読み取りは自動で始まります
 
 注意:
-- デバッグビルドのため本家Efiraとは別アプリ（`.debug`）として共存します。権限や[Shizuku](https://shizuku.rikka.app)の許可は改めて必要です
+- デバッグビルドのため本家Efiraとは別アプリ（`.debug`）として共存します。権限や[Shizuku](https://github.com/thedjchi/Shizuku)の許可は改めて必要です
 - USBデバッグ／開発者オプションを有効にしていると、SMBC系など一部の銀行アプリが起動しません
 
 ### 開発メモ
