@@ -74,7 +74,7 @@ class ServingCellScreen(carContext: CarContext) : Screen(carContext) {
 
     override fun onGetTemplate(): Template = runCatching { template() }.getOrElse {
         MessageTemplate.Builder("Efira: " + (it.message ?: it.javaClass.simpleName))
-            .setTitle("Efira AA").setHeaderAction(Action.APP_ICON).build()
+            .setTitle("Efira AA -GPT").setHeaderAction(Action.APP_ICON).build()
     }
 
     private fun template(): Template {
@@ -82,7 +82,7 @@ class ServingCellScreen(carContext: CarContext) : Screen(carContext) {
         if (current.isEmpty() || current.all { it.none != null }) {
             val text = current.firstOrNull()?.none?.let { carContext.getString(it.text) } ?: "Reading the modem…"
             return MessageTemplate.Builder(text)
-                .setTitle("Efira AA").setHeaderAction(Action.APP_ICON).build()
+                .setTitle("Efira AA -GPT").setHeaderAction(Action.APP_ICON).build()
         }
         val pane = Pane.Builder()
         runCatching { pane.setImage(CarIcon.Builder(IconCompat.createWithBitmap(graph())).build()) }
@@ -112,7 +112,7 @@ class ServingCellScreen(carContext: CarContext) : Screen(carContext) {
             }
         }
         return PaneTemplate.Builder(pane.build())
-            .setTitle("Efira AA").setHeaderAction(Action.APP_ICON).build()
+            .setTitle("Efira AA -GPT").setHeaderAction(Action.APP_ICON).build()
     }
 
     /** RSRP history per SIM slot: SIM1 cyan, SIM2 orange. Range -140..-60 dBm. */
