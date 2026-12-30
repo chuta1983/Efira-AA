@@ -23,7 +23,9 @@ A mobile network monitor for Android that reads straight from the modem.
 - SIM2枚分のサービングセルを並べて表示（ネットワーク・モード・バンド・RSRP・SINR・RSRQ・PCI・ARFCN・TAC・セルID）
 - キャリアアグリゲーションを帯域付きで `B1(20MHz) +B18(15MHz)` のように連結表示
 - RSRP履歴グラフ（SIM1=水色、SIM2=オレンジ、3秒ごとに更新）
-- アプリ名は「Efira AA」、バージョン表記は本家に合わせた `1.95.x` 形式
+- アプリ名は「Efira AA」
+- バージョン命名規則: `本家バージョン.通し番号`。例 `1.95.12` は本家1.95系の12番目。
+  本家が1.96になったら次は `1.96.13` のように、通し番号はリセットせず続ける
 
 ### インストール方法
 
@@ -62,6 +64,14 @@ Android Autoは、Car App Library製アプリを「Playストアからインス�
 3. AAEnablerを開く → **Select local APK** でAPKを選ぶ → **Install app** → インストールを許可
 4. Android Autoの設定 → ランチャーをカスタマイズ → 「Efira AA」にチェック
 5. 車に接続して開く。初回はEfira AA側でShizuku許可を求められたら許可する
+
+### 修正履歴（Efira AA）
+
+- 1.95.12: Pセルの帯域も表示（`B1(20MHz) +B18(15MHz)` 形式）
+- 1.95.11: キャリア帯域をメイン画面に直接表示、Carriersボタン廃止
+- 1.95.10: マップ削除して以前の画面に戻す、CA表記を `B1 +B41+B41` 形式に
+- 1.95.9: グラフ拡大、マップ付きメイン画面（後に削除）
+- 1.95.8: 初の公開版。SIM2枚表示、RSRP履歴グラフ、CAバンド連結表示
 
 ### 開発メモ
 
