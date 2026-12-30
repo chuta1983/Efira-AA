@@ -21,7 +21,7 @@ A mobile network monitor for Android that reads straight from the modem.
 車のディスプレイ（Android Auto）にサービングセルを表示するフォークです。
 
 - SIM2枚分のサービングセルを並べて表示（ネットワーク・モード・バンド・RSRP・SINR・RSRQ・PCI・ARFCN・TAC・セルID）
-- キャリアアグリゲーションを `B1+B41+B41` のように連結表示、「Carriers」ボタンで詳細一覧
+- キャリアアグリゲーションを帯域付きで `B1(20MHz) +B18(15MHz)` のように連結表示
 - RSRP履歴グラフ（SIM1=水色、SIM2=オレンジ、3秒ごとに更新）
 - アプリ名は「Efira AA」、バージョン表記は本家に合わせた `1.95.x` 形式
 
@@ -39,6 +39,27 @@ Android Autoは、Car App Library製アプリを「Playストアからインス�
 注意:
 - デバッグビルドのため本家Efiraとは別アプリ（`.debug`）として共存します。権限や[Shizuku](https://github.com/thedjchi/Shizuku)の許可は改めて必要です
 - USBデバッグ／開発者オプションを有効にしていると、SMBC系など一部の銀行アプリが起動しません
+
+### セットアップ手順（Shizuku / AAEnabler）
+
+#### Shizuku
+1. [thedjchi/Shizuku](https://github.com/thedjchi/Shizuku) のReleasesからAPKをインストール
+2. 設定 → 端末情報 → ビルド番号を7回タップして開発者オプションを有効化
+3. 設定 → 開発者オプション → **ワイヤレスデバッグ** をON
+4. Shizukuを開く → 「ワイヤレスデバッグで開始」→ ペア設定コードでペアリングし、「実行中」を確認
+5. 設定項目: **Start on boot** ON（再起動後Wi-Fi接続で自動開始）、**Watchdog** ON（落ちたら自動再起動）、
+   **TCP mode** ON推奨（初回だけWi-Fiで起動すれば以後Wi-Fiなしで再起動可。ただし安全面は弱いので、
+   心当たりのない「USBデバッグを許可」は絶対に承認しない）
+6. バッテリー最適化から除外し、スリープ対象外にする（Samsungは「アプリをスリープ」にも注意）
+7. 再起動で必ず止まる／Wi-Fi切断・SSID変更でワイヤレスデバッグが切れることがある。
+   SMBC系など銀行アプリは開発者オプションON自体でブロックされることがある（その場合は開発者オプションを切る）
+
+#### AAEnabler
+1. [malebuffy/AAEnabler](https://github.com/malebuffy/AAEnabler) のReleasesからAPKをインストール
+2. [Releases](../../releases) からEfira AAのAPKをダウンロード
+3. AAEnablerを開く → **Select local APK** でAPKを選ぶ → **Install app** → インストールを許可
+4. Android Autoの設定 → ランチャーをカスタマイズ → 「Efira AA」にチェック
+5. 車に接続して開く。初回はEfira AA側でShizuku許可を求められたら許可する
 
 ### 開発メモ
 
