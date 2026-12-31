@@ -33,6 +33,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag="v$LABEL"
+          counter="${LABEL##*.}"
+          if [ "$counter" -ge 50 ]; then
+            tag="v$LABEL-map"
+          else
+          tag="v$LABEL-aa"
+          fi
           gh release create "$tag" "efira-aa-$LABEL.apk" --title "Efira AA $LABEL" --notes "Android Auto build. Install with AAEnabler: https://github.com/malebuffy/AAEnabler" || \
           gh release upload "$tag" "efira-aa-$LABEL.apk" --clobber
