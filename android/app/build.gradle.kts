@@ -112,6 +112,12 @@ android {
     androidResources.localeFilters += "en"
 
     signingConfigs {
+        getByName("debug") {
+            storeFile = rootProject.file("debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
         if (keystoreProperties.containsKey("storeFile")) {
             create("release") {
                 val password = keystoreProperties.getProperty("storePassword") ?: keychainService?.let { keychainPassword(it) }
