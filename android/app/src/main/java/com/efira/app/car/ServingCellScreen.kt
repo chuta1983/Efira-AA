@@ -13,6 +13,8 @@ import androidx.car.app.Screen
 import androidx.car.app.SurfaceCallback
 import androidx.car.app.SurfaceContainer
 import androidx.car.app.model.Action
+import androidx.car.app.model.CarIcon
+import androidx.core.graphics.drawable.IconCompat
 import androidx.car.app.model.ActionStrip
 import androidx.car.app.model.ItemList
 import androidx.car.app.model.ListTemplate
@@ -195,14 +197,29 @@ class ServingCellScreen(carContext: CarContext) : Screen(carContext), SurfaceCal
             .setSingleList(list.build())
             .build()
         val zoomStrip = ActionStrip.Builder()
-            .addAction(Action.Builder().setTitle("＋").setOnClickListener { setZoom(zoom + 1) }.build())
-            .addAction(Action.Builder().setTitle("－").setOnClickListener { setZoom(zoom - 1) }.build())
-            .addAction(Action.Builder().setTitle("◎").setOnClickListener { panX = 0.0; panY = 0.0; drawMap() }.build())
+            .addAction(Action.Builder().setIcon(iconPlus).setOnClickListener { setZoom(zoom + 1) }.build())
+            .addAction(Action.Builder().setIcon(iconMinus).setOnClickListener { setZoom(zoom - 1) }.build())
+            .addAction(Action.Builder().setIcon(iconCenter).setOnClickListener { panX = 0.0; panY = 0.0; drawMap() }.build())
             .build()
         return MapWithContentTemplate.Builder()
             .setContentTemplate(content)
             .setMapController(MapController.Builder().setMapActionStrip(zoomStrip).build())
             .build()
+    }
+
+    private val iconPlus: CarIcon by lazy { symbolIcon("+") }
+    private val iconMinus: CarIcon by lazy { symbolIcon("−") }
+    private val iconCenter: CarIcon by lazy { symbolIcon("◎") }
+
+    private fun symbolIcon(symbol: String): CarIcon {
+        val bmp = Bitmap.createBitmap(96, 96, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bmp)
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.WHITE; textSize = 72f; textAlign = Paint.Align.CENTER
+        }
+        val y = 48f - (paint.descent() + paint.ascent()) / 2f
+        canvas.drawText(symbol, 48f, y, paint)
+        return CarIcon.Builder(IconCompat.createWithBitmap(bmp)).build()
     }
 
     private fun lastLocation(): android.location.Location? = runCatching {
